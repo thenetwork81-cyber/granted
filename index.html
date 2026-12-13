@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GR6NT3D — Grant matching for rural applicants | Gila-Teck</title>
+<meta name="description" content="GR6NT3D scores grant programs against your organization profile — entity type, rural status, SAM.gov, focus tags — so rural applicants find money that fits. Demo build by THE GILA TECHNOLOGY GROUP, DBA GILA-TECK, Silver City, New Mexico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--obsidian:#0F172A;--panel:#16213B;--panel2:#1B2947;--cyan:#00F0FF;--gold:#FFB703;--teal:#0E7C86;--ink:#E8EEF7;--muted:#93A4BE;--line:#26365A;--good:#2EE6A8;--warn:#FFB703;--bad:#FF6B6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 500px at 85% -10%,rgba(0,240,255,.12),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(255,183,3,.10),transparent 55%),var(--obsidian);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;padding-bottom:92px}
+header{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);z-index:5}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:26px;letter-spacing:.04em}
+.logo b{color:var(--gold)} .logo span{color:var(--cyan)}
+.tag{color:var(--muted);font-size:13px}
+.demo-badge{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--obsidian);background:var(--gold);padding:5px 10px;border-radius:999px;font-weight:700;letter-spacing:.08em}
+main{max-width:1080px;margin:0 auto;padding:26px 22px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}
+h1{font-family:Syne,sans-serif;font-size:clamp(28px,4.5vw,44px);line-height:1.08;margin:8px 0 10px}
+h2{font-family:Syne,sans-serif;font-size:20px;margin:26px 0 12px}
+.sub{color:var(--muted);max-width:68ch;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.big{font-family:Syne,sans-serif;font-size:34px;font-weight:800}
+.big small{font-size:14px;color:var(--muted);font-family:Inter}
+.fit{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--obsidian);background:var(--cyan);border-radius:10px;padding:4px 10px;font-size:15px}
+.fit.mid{background:var(--gold)} .fit.low{background:#5B6B88;color:#fff}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spacer{flex:1}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:Inter}
+.chip.on{background:var(--cyan);color:var(--obsidian);border-color:var(--cyan);font-weight:700}
+.chip.gold.on{background:var(--gold);border-color:var(--gold)}
+input,select{background:var(--obsidian);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:Inter;font-size:14px;width:100%}
+label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);display:block;margin:14px 0 6px;text-transform:uppercase}
+.search{margin:18px 0 12px}
+.meta{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.status{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--cyan);text-transform:uppercase}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,.96);border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:12px;z-index:5}
+nav button{background:none;border:1px solid transparent;color:var(--muted);font-family:Syne,sans-serif;font-weight:700;font-size:15px;padding:10px 20px;border-radius:12px;cursor:pointer}
+nav button.on{color:var(--obsidian);background:var(--gold)}
+.toggle{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.toggle .dot{width:44px;height:24px;border-radius:999px;background:#33456B;position:relative;flex:none;transition:.15s}
+.toggle .dot::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.toggle.on .dot{background:var(--teal)} .toggle.on .dot::after{left:23px}
+.btn{background:var(--gold);color:var(--obsidian);border:none;border-radius:12px;padding:12px 20px;font-family:Syne,sans-serif;font-weight:800;cursor:pointer;font-size:15px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+footer{max-width:1080px;margin:34px auto 0;padding:0 22px;color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none}
+@media(max-width:640px){.tag{display:none}nav button{padding:10px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">GR<b>6</b>NT<span>3D</span></div>
+  <div class="tag">Grant matching for rural applicants · Gila-Teck</div>
+  <div class="demo-badge">DEMO · SAMPLE DATA</div>
+</header>
+<main id="app"></main>
+<footer>
+  GR6NT3D is a working demo by <strong>THE GILA TECHNOLOGY GROUP, DBA GILA-TECK</strong> (LLC formation being verified), Silver City, New Mexico.
+  All organizations, programs, scores, and dollar figures shown are <strong>seeded sample data</strong> for demonstration — not live solicitations or commitments.
+  Your profile edits stay in this browser's local storage. Nothing here leaves this device.
+</footer>
+<nav id="nav"></nav>
+<script>
+"use strict";
+/* GR6NT3D demo — seeded sample data only. No real EIN, revenue, or headcount claims. */
+const SEED = {
+  orgs: [
+    {id:"gila", name:"GILA-TECK", legal:"THE GILA TECHNOLOGY GROUP, DBA GILA-TECK", city:"Silver City", state:"NM",
+     entity:"For-profit", employees:"Sample: small team", budget:"Sample profile", match:40000,
+     rural:true, tribal:false, sam:false,
+     tags:["Public safety","Communications","Broadband","R&D","Small business"]},
+    {id:"ecc", name:"County ECC", legal:"Sample County Emergency Communications Center", city:"Silver City", state:"NM",
+     entity:"Local government", employees:"Sample profile", budget:"Sample profile", match:100000,
+     rural:true, tribal:false, sam:true,
+     tags:["Public safety","Communications","Emergency"]},
+    {id:"mimbres", name:"Mimbres", legal:"Sample Mimbres Valley Nonprofit", city:"Mimbres", state:"NM",
+     entity:"Nonprofit", employees:"Sample profile", budget:"Sample profile", match:15000,
+     rural:true, tribal:false, sam:false,
+     tags:["Workforce","Education","Economic development"]}
+  ],
+  programs: [
+    {id:"dot-smart", name:"DOT SMART Stage 1", agency:"U.S. DOT", level:"Federal", amount:2000000, deadlineDays:52, matchPct:0, sam:true, ruralBonus:true, entities:["Local government","Tribal government","Higher ed"], tags:["Transportation","Public safety","R&D"], blurb:"Smart-community demonstration grants for local and tribal governments."},
+    {id:"usda-rise", name:"USDA Rural Innovation Stronger Economy", agency:"USDA Rural Development", level:"Federal", amount:2000000, deadlineDays:74, matchPct:20, sam:true, ruralBonus:true, entities:["Nonprofit","Local government","Tribal government","Higher ed"], tags:["Economic development","Workforce","Small business"], blurb:"Rural job-creation partnerships and innovation hubs."},
+    {id:"ntia-bead", name:"NTIA Broadband Equity (BEAD) subgrants", agency:"NTIA / State broadband office", level:"State", amount:5000000, deadlineDays:96, matchPct:25, sam:true, ruralBonus:true, entities:["For-profit","Nonprofit","Local government","Tribal government"], tags:["Broadband","Communications","Economic development"], blurb:"Last-mile broadband deployment through state subgrantee rounds."},
+    {id:"sba-micro", name:"SBA Microloan via CDFI intermediaries", agency:"SBA", level:"Federal", amount:50000, deadlineDays:180, matchPct:0, sam:false, ruralBonus:false, entities:["For-profit","Nonprofit"], tags:["Small business","Economic development"], blurb:"Small startup loans through mission lenders; no SAM.gov required."},
+    {id:"nm-st", name:"NM Science & Technology Business Startup Grant", agency:"NM Economic Development Dept.", level:"State", amount:50000, deadlineDays:300, matchPct:0, sam:false, ruralBonus:true, entities:["For-profit"], tags:["R&D","Small business","Public safety"], blurb:"Early-stage NM tech commercialization awards (annual round)."},
+    {id:"doj-cops", name:"DOJ COPS Technology & Equipment", agency:"U.S. DOJ", level:"Federal", amount:750000, deadlineDays:44, matchPct:25, sam:true, ruralBonus:false, entities:["Local government","Tribal government"], tags:["Public safety","Communications","Emergency"], blurb:"Law-enforcement technology, dispatch, and records systems."},
+    {id:"eda-build", name:"EDA Build to Scale", agency:"U.S. EDA", level:"Federal", amount:1500000, deadlineDays:88, matchPct:50, sam:true, ruralBonus:true, entities:["Nonprofit","Higher ed","Local government"], tags:["R&D","Economic development","Workforce"], blurb:"Regional innovation ecosystems and venture challenges."},
+    {id:"foundation-rural", name:"Regional Foundation Rural Capacity Fund", agency:"Private foundation (sample)", level:"Foundation", amount:75000, deadlineDays:36, matchPct:0, sam:false, ruralBonus:true, entities:["Nonprofit","Local government"], tags:["Workforce","Education","Health"], blurb:"Sample foundation round for rural organizational capacity."},
+    {id:"fema-afg", name:"FEMA Assistance to Firefighters", agency:"FEMA", level:"Federal", amount:1000000, deadlineDays:61, matchPct:5, sam:true, ruralBonus:true, entities:["Local government","Nonprofit","Tribal government"], tags:["Emergency","Public safety","Communications"], blurb:"Fire and EMS equipment, training, and communications."}
+  ],
+  pipeline: [
+    {program:"nm-st", status:"Writing", note:"Commercialization narrative drafted"},
+    {program:"sba-micro", status:"Pursuing", note:"CDFI lender conversation open"},
+    {program:"ntia-bead", status:"Watching", note:"Awaiting state subgrantee round"},
+    {program:"usda-rise", status:"Watching", note:"Needs nonprofit partner"}
+  ]
+};
+const ALL_TAGS=["Public safety","Communications","Broadband","R&D","Small business","Workforce","Energy","Emergency","Education","Economic development","Transportation","Health"];
+const ENTITIES=["For-profit","Nonprofit","Local government","Tribal government","Higher ed"];
+let state;
+try{ state=JSON.parse(localStorage.getItem("gr6nt3d-demo-v2"))||null; }catch(e){ state=null; }
+if(!state||!state.orgs) state={orgs:structuredClone(SEED.orgs),pipeline:structuredClone(SEED.pipeline),activeOrg:"gila",view:"desk",level:"All",quick:[],q:""};
+function save(){ try{localStorage.setItem("gr6nt3d-demo-v2",JSON.stringify(state));}catch(e){} }
+const org=()=>state.orgs.find(o=>o.id===state.activeOrg)||state.orgs[0];
+const prog=id=>SEED.programs.find(p=>p.id===id);
+function fit(o,p){
+  let s=28;
+  if(p.entities.includes(o.entity)) s+=26; else s-=18;
+  const overlap=p.tags.filter(t=>o.tags.includes(t)).length;
+  s+=Math.min(22,overlap*8);
+  if(o.rural&&p.ruralBonus) s+=10;
+  if(p.sam&&!o.sam) s-=14; if(p.sam&&o.sam) s+=4;
+  const need=p.amount*p.matchPct/100;
+  if(need<=o.match) s+=8; else if(need<=o.match*2) s+=2; else s-=8;
+  if(p.deadlineDays<=60) s+=4;
+  return Math.max(5,Math.min(98,Math.round(s)));
+}
+const money=n=>n>=1e6?"$"+(n/1e6).toFixed(n%1e6?1:0)+"M":"$"+Math.round(n/1000)+"k";
+const fitClass=f=>f>=80?"":f>=60?"mid":"low";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function programCard(p){
+  const f=fit(org(),p);
+  return `<article class="card">
+    <div class="row"><h3>${esc(p.name)}</h3><div class="spacer"></div><span class="fit ${fitClass(f)}">${f}</span></div>
+    <p>${esc(p.blurb)}</p>
+    <p class="meta" style="margin-top:10px">${esc(p.agency)} · ${p.level} · up to ${money(p.amount)} · deadline ~${p.deadlineDays}d · match ${p.matchPct}%${p.sam?" · SAM.gov req.":" · no SAM req."}${p.ruralBonus?" · rural bonus":""}</p>
+    <p class="meta" style="margin-top:6px">${p.tags.map(esc).join(" · ")}</p>
+  </article>`;
+}
+function viewDesk(){
+  const o=org();
+  const scored=SEED.programs.map(p=>({p,f:fit(o,p)})).sort((a,b)=>b.f-a.f);
+  const counts={Watching:0,Pursuing:0,Writing:0,Submitted:0};
+  state.pipeline.forEach(x=>counts[x.status]=(counts[x.status]||0)+1);
+  const inPlay=state.pipeline.reduce((s,x)=>s+(prog(x.program)?.amount||0),0);
+  return `<div class="eyebrow">Desk · ${esc(o.name)}</div>
+  <h1>Good morning. Three things want you.</h1>
+  <p class="sub">Fit scores recompute live from your organization profile. Flip entity type, SAM.gov, rural, or focus tags on the Org tab and watch Discover reorder. Sample data — nothing here leaves this device.</p>
+  <h2>Needs you now</h2><div class="grid">${scored.slice(0,3).map(x=>programCard(x.p)).join("")}</div>
+  <h2>Pipeline at a glance</h2>
+  <div class="grid">
+    <div class="card"><div class="big">${counts.Watching} <small>watching</small></div><p>Programs on the radar for ${esc(o.name)}.</p></div>
+    <div class="card"><div class="big">${counts.Pursuing+counts.Writing} <small>in motion</small></div><p>Pursuing or actively writing.</p></div>
+    <div class="card"><div class="big">${money(inPlay)} <small>in play</small></div><p>Sample ceiling across tracked pursuits.</p></div>
+  </div>`;
+}
+function viewDiscover(){
+  const o=org();
+  let list=SEED.programs.map(p=>({p,f:fit(o,p)}));
+  if(state.level!=="All") list=list.filter(x=>x.p.level===state.level);
+  if(state.quick.includes("deadline")) list=list.filter(x=>x.p.deadlineDays<=60);
+  if(state.quick.includes("match")) list=list.filter(x=>x.p.amount*x.p.matchPct/100<=50000);
+  if(state.quick.includes("nosam")) list=list.filter(x=>!x.p.sam);
+  if(state.quick.includes("rural")) list=list.filter(x=>x.p.ruralBonus);
+  if(state.q){const q=state.q.toLowerCase();list=list.filter(x=>(x.p.name+" "+x.p.agency+" "+x.p.tags.join(" ")).toLowerCase().includes(q));}
+  list.sort((a,b)=>b.f-a.f);
+  const levels=["All","Federal","State","Foundation","Local"];
+  const quick=[["deadline","Deadline ≤ 60d"],["match","Match ≤ $50k"],["nosam","No SAM req."],["rural","Rural bonus"]];
+  return `<div class="eyebrow">Discover · scored for ${esc(o.name)}</div>
+  <h1>Find money that fits.</h1>
+  <p class="sub">Every score is computed from the active org profile: entity eligibility, focus-tag overlap (up to 22 points), rural bonus, SAM.gov readiness, and match capacity.</p>
+  <div class="search"><input id="q" placeholder="Search programs, agencies, tags…" value="${esc(state.q)}"></div>
+  <div class="row">${levels.map(l=>`<button class="chip ${state.level===l?"on":""}" data-level="${l}">${l}</button>`).join("")}
+  <span style="width:14px"></span>
+  ${quick.map(([k,l])=>`<button class="chip gold ${state.quick.includes(k)?"on":""}" data-quick="${k}">${l}</button>`).join("")}</div>
+  <div class="grid">${list.length?list.map(x=>programCard(x.p)).join(""):'<div class="card"><h3>No matches</h3><p>Loosen a filter or widen the org profile tags.</p></div>'}</div>`;
+}
+function viewPipeline(){
+  const o=org();
+  return `<div class="eyebrow">Pipeline · ${esc(o.name)}</div>
+  <h1>Four pursuits, one calendar.</h1>
+  <p class="sub">Tracked pursuits with live fit against the active profile. Sample pipeline — statuses are illustrative.</p>
+  <h2>Tracked pursuits</h2><div class="grid">
+  ${state.pipeline.map(x=>{const p=prog(x.program);if(!p)return"";const f=fit(o,p);return `<article class="card">
+    <div class="row"><span class="status">${esc(x.status)}</span><div class="spacer"></div><span class="fit ${fitClass(f)}">${f}</span></div>
+    <h3 style="margin-top:10px">${esc(p.name)}</h3><p>${esc(x.note)}</p>
+    <p class="meta" style="margin-top:10px">up to ${money(p.amount)} · deadline ~${p.deadlineDays}d · ${esc(p.agency)}</p></article>`;}).join("")}
+  </div>`;
+}
+function viewOrg(){
+  const o=org();
+  return `<div class="eyebrow">Organization</div>
+  <h1>The applicant is the product.</h1>
+  <p class="sub">Fit scores recompute from this profile. Flip entity type, SAM.gov, rural, tribal, or the focus tags and go back to Discover. Nothing here leaves this device. Profiles below are seeded samples.</p>
+  <div class="row" style="margin-top:18px">${state.orgs.map(x=>`<button class="chip ${x.id===o.id?"on":""}" data-org="${x.id}">${esc(x.name)}</button>`).join("")}</div>
+  <p class="meta" style="margin-top:12px">${esc(o.legal)} · ${esc(o.entity)} · ${esc(o.city)}, ${esc(o.state)} · ${esc(o.employees)} · match ${money(o.match)} · SAM ${o.sam?"active":"inactive"}</p>
+  <div class="grid">
+    <div class="card">
+      <label>Legal name (sample)</label><input id="f-legal" value="${esc(o.legal)}">
+      <label>City</label><input id="f-city" value="${esc(o.city)}">
+      <label>Entity type</label><select id="f-entity">${ENTITIES.map(e=>`<option ${e===o.entity?"selected":""}>${e}</option>`).join("")}</select>
+      <label>Match capacity ($)</label><input id="f-match" type="number" min="0" step="5000" value="${o.match}">
+      <p class="meta" style="margin-top:12px">No EIN or UEI is collected in this demo.</p>
+    </div>
+    <div class="card">
+      <h3>Flags</h3>
+      ${[["rural","Rural"],["tribal","Tribal"],["sam","SAM.gov active"]].map(([k,l])=>`<div class="toggle ${o[k]?"on":""}" data-flag="${k}"><span class="dot"></span>${l}</div>`).join("")}
+      <h3 style="margin-top:18px">Focus tags</h3>
+      <p>Overlap with a program's tags is worth up to 22 points.</p>
+      <div class="row" style="margin-top:10px">${ALL_TAGS.map(t=>`<button class="chip ${o.tags.includes(t)?"on":""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    </div>
+  </div>
+  <h2>Restore the demo</h2>
+  <p class="sub">Puts GILA-TECK, County ECC, and Mimbres back to the seeded sample book of work.</p>
+  <p style="margin-top:14px"><button class="btn ghost" id="restore">Restore demo data</button></p>`;
+}
+const VIEWS={desk:["Desk",viewDesk],discover:["Discover",viewDiscover],pipeline:["Pipeline",viewPipeline],org:["Org",viewOrg]};
+function render(){
+  document.getElementById("app").innerHTML=VIEWS[state.view][1]();
+  document.getElementById("nav").innerHTML=Object.entries(VIEWS).map(([k,[l]])=>`<button class="${state.view===k?"on":""}" data-view="${k}">${l}</button>`).join("");
+  bind(); save();
+}
+function bind(){
+  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{state.view=b.dataset.view;render();window.scrollTo(0,0);});
+  document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{state.level=b.dataset.level;render();});
+  document.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>{const k=b.dataset.quick;state.quick=state.quick.includes(k)?state.quick.filter(x=>x!==k):[...state.quick,k];render();});
+  document.querySelectorAll("[data-org]").forEach(b=>b.onclick=()=>{state.activeOrg=b.dataset.org;render();});
+  document.querySelectorAll("[data-flag]").forEach(el=>el.onclick=()=>{const o=org();o[el.dataset.flag]=!o[el.dataset.flag];render();});
+  document.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const o=org(),t=b.dataset.tag;o.tags=o.tags.includes(t)?o.tags.filter(x=>x!==t):[...o.tags,t];render();});
+  const q=document.getElementById("q");
+  if(q) q.oninput=()=>{state.q=q.value;const pos=q.selectionStart;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos);};
+  const bindField=(id,fn)=>{const el=document.getElementById(id);if(el)el.onchange=()=>{fn(el.value);render();};};
+  bindField("f-legal",v=>org().legal=v);
+  bindField("f-city",v=>org().city=v);
+  bindField("f-entity",v=>org().entity=v);
+  bindField("f-match",v=>org().match=Math.max(0,Number(v)||0));
+  const r=document.getElementById("restore");
+  if(r) r.onclick=()=>{state.orgs=structuredClone(SEED.orgs);state.pipeline=structuredClone(SEED.pipeline);state.activeOrg="gila";render();};
+}
+render();
+</script>
+</body>
+</html>
